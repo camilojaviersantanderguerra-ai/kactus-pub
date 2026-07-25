@@ -10,7 +10,6 @@ import {
 } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { CTAButton } from "@/components/ui/CTAButton";
-import { whatsappHref } from "@/data/contacto";
 
 /**
  * Variants para el stagger de entrada del contenido del hero: kicker → título
@@ -79,14 +78,13 @@ export function Hero() {
       {/* Video de fondo */}
       <video
         className="absolute inset-0 h-full w-full object-cover"
+        src="/hero-video.mp4"
         poster="/hero-poster.jpg"
         autoPlay
         muted
         loop
         playsInline
-      >
-        <source src="/hero-video.mp4" type="video/mp4" />
-      </video>
+      />
 
       {/* Overlay: gradiente oscuro para legibilidad */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-base" />
@@ -129,7 +127,7 @@ export function Hero() {
 
         <motion.p
           variants={item}
-          className="max-w-lg font-body text-[1rem] text-ink-muted sm:text-lg"
+          className="max-w-lg font-body text-base text-ink-muted sm:text-lg"
         >
           Todos los sábados vive una experiencia única en Kactus Pub.
         </motion.p>
@@ -138,7 +136,7 @@ export function Hero() {
           variants={item}
           className="mt-3 flex flex-col gap-4 sm:flex-row"
         >
-          <CTAButton href={whatsappHref} variant="gold" external>
+          <CTAButton href="#eventos" variant="gold">
             Reservar Mesa
           </CTAButton>
           <CTAButton href="#arriendo" variant="outline-purple">

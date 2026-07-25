@@ -36,7 +36,7 @@ export function SectionHeading({
       )}
       <h2 className="fluid-h2 font-display font-bold text-ink">{title}</h2>
       {description && (
-        <p className="max-w-2xl font-body text-[1rem] text-ink-muted sm:text-lg">
+        <p className="max-w-2xl font-body text-base text-ink-muted sm:text-lg">
           {description}
         </p>
       )}

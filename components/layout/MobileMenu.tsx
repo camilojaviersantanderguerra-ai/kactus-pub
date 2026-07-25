@@ -3,7 +3,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { mainNav } from "@/data/navigation";
-import { whatsappHref } from "@/data/contacto";
 import { CTAButton } from "@/components/ui/CTAButton";
 
 interface MobileMenuProps {
@@ -60,7 +59,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
               </motion.a>
             ))}
 
-            <CTAButton href={whatsappHref} variant="gold" external className="mt-4">
+            <CTAButton href="#eventos" variant="gold" className="mt-4">
               Reservar Mesa
             </CTAButton>
           </motion.nav>
