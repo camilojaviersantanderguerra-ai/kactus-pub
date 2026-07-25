@@ -1,11 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Disc3, Music4, PartyPopper } from "lucide-react";
+import { Disc3, Music4, PartyPopper, Cigarette } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CountdownTimer } from "@/components/ui/CountdownTimer";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { decades, eventFeatures, type DecadeItem } from "@/data/eventos";
+import { whatsappHref } from "@/data/contacto";
 import { cn } from "@/lib/utils";
 
 const accentStyles: Record<
@@ -33,7 +34,7 @@ const accentStyles: Record<
   },
 };
 
-const featureIcons = [Disc3, Music4, PartyPopper];
+const featureIcons = [Disc3, Music4, PartyPopper, Cigarette];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -156,7 +157,7 @@ export function Eventos() {
           viewport={{ once: true, amount: 0.6 }}
           variants={fadeUp}
         >
-          <CTAButton href="#contacto" variant="gold">
+          <CTAButton href={whatsappHref} variant="gold" external>
             Reservar Mesa
           </CTAButton>
         </motion.div>

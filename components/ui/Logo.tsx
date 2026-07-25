@@ -24,10 +24,10 @@ export function Logo({ className }: LogoProps) {
         <Image
           src="/logo.png"
           alt="Kactus Pub"
-          width={132}
-          height={36}
+          width={120}
+          height={118}
           priority
-          className="h-8 w-auto object-contain transition-all duration-300 hover:drop-shadow-[0_0_12px_rgba(57,255,136,0.5)]"
+          className="h-12 w-auto object-contain transition-all duration-300 hover:drop-shadow-[0_0_14px_rgba(57,255,136,0.5)]"
           onError={() => setImageFailed(true)}
         />
       ) : (

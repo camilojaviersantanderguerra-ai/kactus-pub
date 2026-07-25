@@ -7,6 +7,7 @@ import { Logo } from "@/components/ui/Logo";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { mainNav } from "@/data/navigation";
+import { whatsappHref } from "@/data/contacto";
 import { cn } from "@/lib/utils";
 import type { NavLink } from "@/types";
 
@@ -58,7 +59,7 @@ export function Header() {
           </nav>
 
           <div className="hidden md:block">
-            <CTAButton href="#eventos" variant="gold">
+            <CTAButton href={whatsappHref} variant="gold" external>
               Reservar Mesa
             </CTAButton>
           </div>

@@ -1,4 +1,4 @@
-import { Instagram, Facebook, Mail, MessageCircle, MapPin, Clock } from "lucide-react";
+import { Instagram, Facebook, Mail, MessageCircle, Music2, MapPin, Clock } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { mainNav } from "@/data/navigation";
 import { contacto } from "@/data/contacto";
@@ -9,6 +9,7 @@ const iconMap: Record<SocialIcon, typeof Instagram> = {
   instagram: Instagram,
   facebook: Facebook,
   whatsapp: MessageCircle, // Lucide no incluye el ícono de marca de WhatsApp
+  tiktok: Music2, // Lucide tampoco incluye el ícono de marca de TikTok
   mail: Mail,
 };
 

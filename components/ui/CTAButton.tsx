@@ -28,10 +28,13 @@ export function CTAButton({
   children,
   variant = "gold",
   className,
+  external = false,
 }: CTAButtonProps) {
   return (
     <Link
       href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
       className={cn(
         "btn-sheen inline-flex items-center justify-center rounded-full px-7 py-3.5",
         "font-body text-sm font-semibold tracking-wide",

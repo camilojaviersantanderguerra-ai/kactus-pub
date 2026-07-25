@@ -1,5 +1,13 @@
 import { Hero } from "@/components/sections/Hero";
 import { Eventos } from "@/components/sections/Eventos";
+import { FiestaRetro } from "@/components/sections/FiestaRetro";
+import { PorQueElegir } from "@/components/sections/PorQueElegir";
+import { Nosotros } from "@/components/sections/Nosotros";
+import { Galeria } from "@/components/sections/Galeria";
+import { ArriendoLocal } from "@/components/sections/ArriendoLocal";
+import { Testimonios } from "@/components/sections/Testimonios";
+import { FAQ } from "@/components/sections/FAQ";
+import { Contacto } from "@/components/sections/Contacto";
 
 export default function HomePage() {
   return (
@@ -7,12 +15,14 @@ export default function HomePage() {
       <Hero />
       <div className="divider-gradient" />
       <Eventos />
-
-      {/*
-        En las próximas etapas se agregarán aquí, en orden:
-        <PorQueKactus />, <Galeria />, <ArriendoLocal />,
-        <Nosotros />, <Testimonios />, <FAQ />, <Contacto />
-      */}
+      <FiestaRetro />
+      <PorQueElegir />
+      <Nosotros />
+      <Galeria />
+      <ArriendoLocal />
+      <Testimonios />
+      <FAQ />
+      <Contacto />
     </>
   );
 }
