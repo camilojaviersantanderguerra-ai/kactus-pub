@@ -1,6 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import type { CTAButtonProps } from "@/types";
+
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+  }
+}
 
 const variantStyles = {
   // CTA de mayor jerarquía: reservar mesa, cotizar evento.
@@ -22,6 +30,11 @@ const variantStyles = {
  * Incluye un "sheen": un barrido diagonal de luz que cruza el botón al hacer
  * hover (clase `btn-sheen` en globals.css), para que el feedback se sienta
  * como una superficie pulida y no solo un cambio de color plano.
+ *
+ * Cuando el link apunta a WhatsApp (wa.me), dispara el evento estándar de
+ * Meta Pixel "Contact" antes de navegar — es la única acción de conversión
+ * real que existe hoy en el sitio (no hay carrito/checkout), por eso es el
+ * único evento de negocio que se rastrea aquí además del PageView global.
  */
 export function CTAButton({
   href,
@@ -30,11 +43,20 @@ export function CTAButton({
   className,
   external = false,
 }: CTAButtonProps) {
+  const isWhatsApp = href.startsWith("https://wa.me/");
+
   return (
     <Link
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
+      onClick={
+        isWhatsApp
+          ? () => {
+              window.fbq?.("track", "Contact");
+            }
+          : undefined
+      }
       className={cn(
         "btn-sheen inline-flex items-center justify-center rounded-full px-7 py-3.5",
         "font-body text-sm font-semibold tracking-wide",
