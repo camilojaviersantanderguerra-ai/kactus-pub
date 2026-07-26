@@ -66,7 +66,10 @@ export function ArriendoLocal() {
           </motion.div>
 
           <div className="mt-2 flex flex-col gap-4 sm:flex-row">
-            <CTAButton href={whatsappHrefEventos} variant="gold">
+            {/* pixelEvent="Lead": distingue esta conversión (cotización de
+                arriendo) de "Reservar Mesa" (evento "Contact") en el resto
+                del sitio — dos audiencias/campañas distintas en una sola página. */}
+            <CTAButton href={whatsappHrefEventos} variant="gold" pixelEvent="Lead">
               Cotizar mi Evento
             </CTAButton>
             <a
