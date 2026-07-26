@@ -35,7 +35,7 @@ export const fiestaRetro = {
     {
       pregunta: "¿La Fiesta Retro es solo baile, o también hay otras actividades?",
       respuesta:
-        "Además de la pista de baile, contamos con Happy Hour toda la noche, zona de fumadores, y el clásico consomé Kactus para cerrar la noche.",
+        "Además de la pista de baile, contamos con Happy Hour toda la noche, terraza, y el clásico consomé Kactus para cerrar la noche.",
     },
   ] as FiestaRetroFaq[],
 };

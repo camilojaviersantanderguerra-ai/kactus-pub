@@ -35,5 +35,5 @@ export const eventFeatures: EventFeature[] = [
   { label: "DJ en vivo" },
   { label: "Amplia pista de baile" },
   { label: "Excelente ambiente" },
-  { label: "Zona de fumadores" },
+  { label: "Terraza" },
 ];

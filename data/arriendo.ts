@@ -21,10 +21,10 @@ export const usosArriendo: string[] = [
 ];
 
 /**
- * Fotos del salón para esta sección: zona de fumadores y pista de baile
+ * Fotos del salón para esta sección: terraza y pista de baile
  * vacía, ambas en public/eventos/.
  */
 export const fotosArriendo: ArriendoFoto[] = [
   { src: "/eventos/pista-baile-vacia.jpg", alt: "Pista de baile de Kactus Pub lista para un evento" },
-  { src: "/eventos/zona-fumadores.jpg", alt: "Zona de fumadores de Kactus Pub" },
+  { src: "/eventos/zona-fumadores.jpg", alt: "Terraza de Kactus Pub" },
 ];

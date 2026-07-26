@@ -18,7 +18,7 @@ export const beneficios: Beneficio[] = [
   { label: "Escenario", icon: "escenario" },
   { label: "Bar completamente equipado", icon: "bar" },
   { label: "Amplia pista de baile", icon: "pista" },
-  { label: "Patio para fumadores", icon: "fumadores" },
+  { label: "Patio exterior", icon: "fumadores" },
   { label: "Baños", icon: "banos" },
   { label: "Excelente ubicación", icon: "ubicacion" },
   { label: "Ambiente seguro", icon: "seguridad" },
