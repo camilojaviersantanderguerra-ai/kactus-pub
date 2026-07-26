@@ -31,10 +31,15 @@ const variantStyles = {
  * hover (clase `btn-sheen` en globals.css), para que el feedback se sienta
  * como una superficie pulida y no solo un cambio de color plano.
  *
- * Cuando el link apunta a WhatsApp (wa.me), dispara el evento estándar de
- * Meta Pixel "Contact" antes de navegar — es la única acción de conversión
- * real que existe hoy en el sitio (no hay carrito/checkout), por eso es el
- * único evento de negocio que se rastrea aquí además del PageView global.
+ * Cuando el link apunta a WhatsApp (wa.me), dispara un evento de Meta Pixel
+ * antes de navegar — es la única acción de conversión real que existe hoy en
+ * el sitio (no hay carrito/checkout). El sitio tiene DOS audiencias/campañas
+ * distintas conviviendo en una sola página (Fiesta Retro sábados vs. Arriendo
+ * de local para eventos privados/corporativos), así que en vez de un único
+ * evento genérico se usa `pixelEvent` para diferenciarlas:
+ * "Contact" (default) = Reservar Mesa, "Lead" = Cotizar Evento/Arriendo.
+ * Esto permite ver en el Administrador de eventos, y optimizar cada campaña
+ * de Ads, según a cuál de las dos audiencias está llegando el clic.
  */
 export function CTAButton({
   href,
@@ -42,6 +47,7 @@ export function CTAButton({
   variant = "gold",
   className,
   external = false,
+  pixelEvent = "Contact",
 }: CTAButtonProps) {
   const isWhatsApp = href.startsWith("https://wa.me/");
 
@@ -53,7 +59,7 @@ export function CTAButton({
       onClick={
         isWhatsApp
           ? () => {
-              window.fbq?.("track", "Contact");
+              window.fbq?.("track", pixelEvent);
             }
           : undefined
       }
