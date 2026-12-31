@@ -8,7 +8,7 @@ describe acá — si cambias un archivo en este lugar, el sitio se actualiza sol
 public/
 ├── logo.png          → Logo del pub (fondo transparente, usado en Header y Footer)
 ├── hero-video.mp4     → Video de fondo del Hero, en loop (silencioso)
-├── hero-poster.jpg    → Foto de respaldo del Hero (se ve mientras carga el video)
+├── hero-poster-pista.jpg → Foto de respaldo del Hero (se ve mientras carga el video)
 ├── nosotros.jpg       → Foto de respaldo para "Nosotros" (se usa si no hay video)
 ├── nosotros-video.mp4 → (Opcional) video corto en loop para "Nosotros" — ej. toma
 │                        aérea con dron. Si no existe, cae automáticamente a nosotros.jpg
@@ -25,7 +25,7 @@ public/
 |---|---|---|---|
 | `logo.png` | PNG con transparencia | < 50 KB | Idealmente también un SVG si está disponible |
 | `hero-video.mp4` | MP4 (H.264) | < 8 MB, sin audio | 1920x1080, loop de 10–20 seg |
-| `hero-poster.jpg` | JPG | < 200 KB | Un frame representativo del video |
+| `hero-poster-pista.jpg` | JPG | < 200 KB | Un frame representativo del video |
 | `nosotros.jpg` | JPG | < 300 KB | Foto de respaldo si no subes el video |
 | `nosotros-video.mp4` | MP4 (H.264) | < 5 MB, sin audio | Corto (5-10 seg), ej. toma aérea con dron |
 | `galeria/*.jpg` | JPG o WebP | < 300 KB c/u | Usa nombres descriptivos: `pista-sabado-01.jpg` |

@@ -1,9 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Disc3, Music4, PartyPopper, Cigarette } from "lucide-react";
+import { Disc3, Music4, PartyPopper, TreePine } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { CountdownTimer } from "@/components/ui/CountdownTimer";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { decades, eventFeatures, type DecadeItem } from "@/data/eventos";
 import { whatsappHref } from "@/data/contacto";
@@ -34,7 +33,7 @@ const accentStyles: Record<
   },
 };
 
-const featureIcons = [Disc3, Music4, PartyPopper, Cigarette];
+const featureIcons = [Disc3, Music4, PartyPopper, TreePine];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -47,13 +46,13 @@ const gridContainer = {
 };
 
 /**
- * Sección Eventos: encabezado, countdown al próximo sábado, tres cards de
+ * Sección Eventos: encabezado, tres cards de
  * década (80's/90's/2000's) y bullets de features. Todo revela on-scroll
  * con `whileInView` (se anima una sola vez, `viewport={{ once: true }}`).
  */
 export function Eventos() {
   return (
-    <section id="eventos" className="bg-base py-24 sm:py-32">
+    <section id="musica" className="bg-base-soft py-24 sm:py-32">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-16 px-6">
         <motion.div
           initial="hidden"
@@ -67,20 +66,6 @@ export function Eventos() {
             description="DJ en vivo tocando lo mejor de los 80's, 90's y 2000's, en la pista más animada de Iquique."
             align="center"
           />
-        </motion.div>
-
-        {/* Countdown */}
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.6 }}
-          variants={fadeUp}
-          className="flex flex-col items-center gap-4"
-        >
-          <span className="fluid-eyebrow font-mono text-[11px] uppercase text-gold">
-            Próximo sábado en
-          </span>
-          <CountdownTimer />
         </motion.div>
 
         {/* Cards de década */}
@@ -100,7 +85,7 @@ export function Eventos() {
                 whileHover={{ y: -8 }}
                 transition={{ type: "spring", stiffness: 260, damping: 22 }}
                 className={cn(
-                  "relative overflow-hidden rounded-3xl border border-hairline bg-base-soft p-9 text-center transition-[border-color,box-shadow] duration-300",
+                  "relative overflow-hidden rounded-3xl border border-hairline bg-base p-9 text-center transition-[border-color,box-shadow] duration-300",
                   accent.border,
                   accent.glow
                 )}

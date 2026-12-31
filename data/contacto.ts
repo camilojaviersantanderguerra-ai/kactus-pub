@@ -9,8 +9,12 @@ export interface ContactInfo {
   whatsappMessage: string;
   email: string;
   address: string;
+  /** Solo calle y número, para Schema.org */
+  streetAddress: string;
   /** URL de Google Maps (embed o link directo) */
   mapsUrl: string;
+  /** Mapa incrustado (no necesita clave) */
+  mapsEmbedUrl: string;
   schedule: string;
   /** Horario en formato estructurado, para Schema.org (SEO) — no se muestra directo en ningún componente */
   scheduleSchema: {
@@ -22,14 +26,17 @@ export interface ContactInfo {
 
 export const contacto: ContactInfo = {
   whatsappNumber: "56920245353",
-  whatsappMessage: "Hola, quiero reservar una mesa para el sábado",
+  whatsappMessage: "Hola Kactus, quiero ir a bailar. Fecha y cuántas personas somos: ",
   email: "clubkactuslimitada@gmail.com",
-  address: "Iquique, Chile",
+  address: "Patricio Lynch 1340, Iquique",
+  streetAddress: "Patricio Lynch 1340",
   mapsUrl: "https://maps.app.goo.gl/pBHSDLpwFAkco3aJ9?g_st=iwb",
-  schedule: "Sábados — 23:00 a 04:30",
+  mapsEmbedUrl:
+    "https://www.google.com/maps?q=Kactus+Pub,+Patricio+Lynch+1340,+Iquique,+Chile&z=16&output=embed",
+  schedule: "Sábados — 22:30 a 04:30",
   scheduleSchema: {
     dayOfWeek: "Saturday",
-    opens: "23:00",
+    opens: "22:30",
     closes: "04:30",
   },
 };
@@ -41,5 +48,13 @@ export const whatsappHref = `https://wa.me/${contacto.whatsappNumber}?text=${enc
 
 /** Mismo número, con un mensaje distinto para cotizaciones de arriendo/eventos privados */
 export const whatsappHrefEventos = `https://wa.me/${contacto.whatsappNumber}?text=${encodeURIComponent(
-  "Hola, me gustaría cotizar el arriendo del local para un evento privado o corporativo"
+  "Hola Kactus, quiero cotizar un arriendo (WEB-EMP). Mi nombre y teléfono: "
 )}`;
+
+/** Arma un link de WhatsApp al número oficial con cualquier mensaje */
+export const whatsappCon = (mensaje: string) =>
+  `https://wa.me/${contacto.whatsappNumber}?text=${encodeURIComponent(mensaje)}`;
+
+export const whatsappHrefCumple = whatsappCon(
+  "Hola Kactus, quiero celebrar un cumpleaños un sábado. Fecha y cuántas personas: "
+);

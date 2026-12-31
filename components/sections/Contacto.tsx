@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Instagram, Facebook, Mail, MessageCircle, Music2, MapPin, Send } from "lucide-react";
+import { Instagram, Facebook, Mail, MessageCircle, Music2, MapPin, Clock, Send } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { redes, type SocialIcon } from "@/data/redes";
 import { contacto } from "@/data/contacto";
@@ -32,8 +32,7 @@ const fadeRight = {
 };
 
 /**
- * Sección Contacto: botones grandes a cada red, panel de mapa (link directo
- * a Google Maps — sin iframe embebido, para no depender de una API key), y
+ * Sección Contacto: botones grandes a cada red, mapa de Google incrustado, y
  * un formulario minimalista. Como el sitio no tiene backend propio, el
  * formulario arma el mensaje y lo abre directo en WhatsApp con todo
  * precargado, en vez de "enviarse" a ningún lado silenciosamente.
@@ -47,6 +46,7 @@ export function Contacto() {
     e.preventDefault();
     const texto = `Hola, soy ${nombre || "un visitante del sitio"} (${contactoForm || "sin datos de contacto"}).\n\n${mensaje}`;
     const url = `https://wa.me/${contacto.whatsappNumber}?text=${encodeURIComponent(texto)}`;
+    window.fbq?.("track", "Contact");
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -61,7 +61,7 @@ export function Contacto() {
         >
           <SectionHeading
             kicker="Hablemos"
-            title="Contacto"
+            title="Encuéntranos"
             description="Escríbenos por el canal que prefieras, o completa el formulario y te respondemos por WhatsApp."
             align="center"
           />
@@ -160,27 +160,40 @@ export function Contacto() {
             </button>
           </motion.form>
 
-          {/* Panel de mapa */}
-          <motion.a
-            href={contacto.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          {/* Mapa real + cómo llegar */}
+          <motion.div
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: 0.2 }}
             variants={fadeRight}
-            className="group flex flex-col items-center justify-center gap-4 rounded-3xl border border-hairline bg-base px-8 py-16 text-center transition-colors duration-300 hover:border-neon-purple/40"
+            className="flex flex-col overflow-hidden rounded-3xl border border-hairline bg-base"
           >
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-neon-purple/10 text-neon-purple transition-transform duration-300 group-hover:scale-110">
-              <MapPin size={26} />
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="font-body font-semibold text-ink">{contacto.address}</span>
-              <span className="font-mono text-xs uppercase tracking-[0.15em] text-ink-muted">
-                Ver ubicación en Google Maps
+            <iframe
+              title="Mapa de Kactus Pub, Patricio Lynch 1340, Iquique"
+              src={contacto.mapsEmbedUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="min-h-[280px] w-full flex-1 border-0"
+            />
+            <div className="flex flex-col gap-3 p-6">
+              <span className="flex items-center gap-2 font-body font-semibold text-ink">
+                <MapPin size={18} className="shrink-0 text-gold" />
+                {contacto.address}
               </span>
+              <span className="flex items-center gap-2 font-body text-sm text-ink-muted">
+                <Clock size={18} className="shrink-0 text-neon-green" />
+                {contacto.schedule}
+              </span>
+              <a
+                href={contacto.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-sheen mt-1 inline-flex items-center justify-center rounded-full border border-neon-green/70 px-6 py-3 font-body text-sm font-semibold text-neon-green transition-colors duration-300 hover:bg-neon-green/10"
+              >
+                <span>Cómo llegar</span>
+              </a>
             </div>
-          </motion.a>
+          </motion.div>
         </div>
       </div>
     </section>

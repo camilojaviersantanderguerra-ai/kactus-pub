@@ -1,10 +1,10 @@
 import type { NavLink } from "@/types";
 
 export const mainNav: NavLink[] = [
-  { label: "Inicio", href: "#inicio" },
-  { label: "Eventos", href: "#eventos" },
-  { label: "Arriendo del Local", href: "#arriendo" },
-  { label: "Galería", href: "#galeria" },
-  { label: "Nosotros", href: "#nosotros" },
-  { label: "Contacto", href: "#contacto" },
+  { label: "Sábados y valores", href: "/#cartelera" },
+  { label: "Cumpleaños", href: "/#cumpleanos" },
+  { label: "Arriendo", href: "/eventos" },
+  { label: "Galería", href: "/#galeria" },
+  { label: "Nosotros", href: "/#nosotros" },
+  { label: "Cómo llegar", href: "/#contacto" },
 ];

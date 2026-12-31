@@ -7,9 +7,9 @@ import {
   Wine,
   Music4,
   TreePine,
-  Bath,
+  AudioLines,
   MapPin,
-  ShieldCheck,
+  Award,
 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { beneficios, type BeneficioIcon } from "@/data/porque-elegir";
@@ -20,10 +20,10 @@ const iconMap: Record<BeneficioIcon, typeof Volume2> = {
   escenario: Mic2,
   bar: Wine,
   pista: Music4,
-  fumadores: TreePine,
-  banos: Bath,
+  terraza: TreePine,
+  acustica: AudioLines,
   ubicacion: MapPin,
-  seguridad: ShieldCheck,
+  trayectoria: Award,
 };
 
 /** Mismo trío de acentos usado en toda la página, en un ciclo de 3 para dar ritmo visual sin depender de un significado por color */
@@ -44,7 +44,7 @@ const gridContainer = {
 };
 
 /**
- * Sección "Por qué elegir Kactus": grid de 9 beneficios con ícono, en tarjetas
+ * Sección "Por qué elegir Kactus": grid de beneficios con ícono y detalle, en tarjetas
  * simples (sin numeral fantasma, esa firma queda reservada para las décadas
  * de Eventos). El color de acento cicla morado→verde→dorado por posición,
  * dando ritmo visual sin necesitar significado semántico por color.
@@ -60,9 +60,9 @@ export function PorQueElegir() {
           variants={fadeUp}
         >
           <SectionHeading
-            kicker="Todo lo que necesitas"
-            title="¿Por qué elegir Kactus?"
-            description="Un espacio pensado en cada detalle, tanto para la noche de los sábados como para tu evento privado."
+            kicker="El local"
+            title="Por qué Kactus"
+            description="Los mismos espacios que disfrutas el sábado son los que puedes arrendar el resto de la semana."
             align="center"
           />
         </motion.div>
@@ -72,7 +72,7 @@ export function PorQueElegir() {
           whileInView="show"
           viewport={{ once: true, amount: 0.1 }}
           variants={gridContainer}
-          className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
         >
           {beneficios.map((beneficio, i) => {
             const Icon = iconMap[beneficio.icon];
@@ -84,14 +84,13 @@ export function PorQueElegir() {
                 whileHover={{ y: -4 }}
                 transition={{ type: "spring", stiffness: 280, damping: 22 }}
                 className={cn(
-                  "flex items-center gap-4 rounded-2xl border border-hairline bg-base-soft px-6 py-5 transition-[border-color] duration-300",
+                  "flex flex-col gap-3 rounded-2xl border border-hairline bg-base-soft px-6 py-5 transition-[border-color] duration-300",
                   accent.border
                 )}
               >
                 <Icon className={cn("shrink-0", accent.text)} size={26} strokeWidth={1.75} />
-                <span className="font-body text-sm font-medium text-ink sm:text-[1rem]">
-                  {beneficio.label}
-                </span>
+                <span className="font-body text-[1rem] font-semibold text-ink">{beneficio.label}</span>
+                <span className="font-body text-sm text-ink-muted">{beneficio.detalle}</span>
               </motion.div>
             );
           })}

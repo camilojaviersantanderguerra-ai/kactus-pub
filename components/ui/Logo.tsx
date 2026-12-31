@@ -19,7 +19,7 @@ export function Logo({ className }: LogoProps) {
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
-    <Link href="#inicio" className={cn("inline-flex items-center", className)}>
+    <Link href="/" className={cn("inline-flex items-center", className)}>
       {!imageFailed ? (
         <Image
           src="/logo.png"

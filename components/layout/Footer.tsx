@@ -20,7 +20,7 @@ const iconMap: Record<SocialIcon, typeof Instagram> = {
  */
 export function Footer() {
   return (
-    <footer className="border-t border-hairline bg-base">
+    <footer className="border-t border-hairline bg-base pb-20 lg:pb-0">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 sm:grid-cols-2 md:grid-cols-4">
         <div className="flex flex-col gap-4 sm:col-span-2 md:col-span-1">
           <Logo />

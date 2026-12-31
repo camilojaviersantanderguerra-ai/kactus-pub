@@ -1,9 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Music2, Clock, Users2 } from "lucide-react";
 import { fiestaRetro } from "@/data/fiesta-retro";
-import { contacto } from "@/data/contacto";
+import { whatsappHref } from "@/data/contacto";
 import { CTAButton } from "@/components/ui/CTAButton";
 
 const fadeUp = {
@@ -36,7 +35,7 @@ export function FiestaRetro() {
         >
           <span className="fluid-eyebrow font-mono text-[11px] uppercase text-neon-green">
             <span className="eyebrow-rule" />
-            Todos los sábados, sin excepción
+            La cita de los sábados
           </span>
           <h2 className="fluid-h2 font-display font-bold text-ink">Fiesta Retro Iquique</h2>
         </motion.div>
@@ -64,37 +63,9 @@ export function FiestaRetro() {
             </p>
           </motion.div>
 
-          <motion.div variants={fadeUp} className="grid gap-6 sm:grid-cols-3">
-            <div className="flex flex-col gap-2 rounded-2xl border border-hairline bg-base p-6">
-              <Music2 className="text-neon-purple" size={22} />
-              <h3 className="font-display text-base font-bold text-ink">Qué música</h3>
-              <p className="font-body text-sm text-ink-muted">80's, 90's y 2000's, con DJ en vivo.</p>
-            </div>
-            <div className="flex flex-col gap-2 rounded-2xl border border-hairline bg-base p-6">
-              <Clock className="text-neon-green" size={22} />
-              <h3 className="font-display text-base font-bold text-ink">Horario</h3>
-              <p className="font-body text-sm text-ink-muted">{contacto.schedule}</p>
-            </div>
-            <div className="flex flex-col gap-2 rounded-2xl border border-hairline bg-base p-6">
-              <Users2 className="text-gold" size={22} />
-              <h3 className="font-display text-base font-bold text-ink">A quién le encanta</h3>
-              <p className="font-body text-sm text-ink-muted">{fiestaRetro.edades}</p>
-            </div>
-          </motion.div>
-
-          <motion.div variants={fadeUp} className="flex flex-col gap-5">
-            <h3 className="font-display text-xl font-bold text-ink sm:text-2xl">
-              Preguntas frecuentes sobre la Fiesta Retro
-            </h3>
-            <div className="flex flex-col gap-5">
-              {fiestaRetro.faq.map((item) => (
-                <div key={item.pregunta} className="border-b border-hairline pb-5">
-                  <p className="font-body text-[1rem] font-semibold text-ink">{item.pregunta}</p>
-                  <p className="mt-1.5 font-body text-sm text-ink-muted">{item.respuesta}</p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
+          <motion.p variants={fadeUp} className="font-body text-[1rem] text-ink-muted sm:text-lg">
+            {fiestaRetro.edades}
+          </motion.p>
 
           <motion.div variants={fadeUp} className="flex flex-col items-center gap-4 pt-2 text-center">
             <p className="font-body text-sm text-ink-muted">
@@ -104,7 +75,7 @@ export function FiestaRetro() {
               </a>
               , o reserva tu mesa directo por WhatsApp.
             </p>
-            <CTAButton href="#contacto" variant="gold">
+            <CTAButton href={whatsappHref} variant="gold" external>
               Reservar mi mesa
             </CTAButton>
           </motion.div>

@@ -52,13 +52,13 @@ export function Header() {
         >
           <Logo />
 
-          <nav className="hidden items-center gap-8 md:flex">
+          <nav className="hidden items-center gap-6 lg:flex">
             {mainNav.map((link) => (
               <NavItem key={link.href} link={link} />
             ))}
           </nav>
 
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <CTAButton href={whatsappHref} variant="gold" external>
               Reservar Mesa
             </CTAButton>
@@ -67,7 +67,7 @@ export function Header() {
           <button
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
-            className="relative h-7 w-7 text-ink md:hidden"
+            className="relative h-7 w-7 text-ink lg:hidden"
           >
             <AnimatePresence initial={false} mode="wait">
               {mobileOpen ? (

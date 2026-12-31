@@ -8,8 +8,9 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { ChevronDown, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { CTAButton } from "@/components/ui/CTAButton";
+import { AvisoCartelera } from "@/components/ui/AvisoCartelera";
 import { whatsappHref } from "@/data/contacto";
 import { empresa } from "@/data/empresa";
 import { cn } from "@/lib/utils";
@@ -68,7 +69,7 @@ function usePointerParallax(range = 30): { x: MotionValue<number>; y: MotionValu
  *
  * Assets (ver /public/README.md para specs completas):
  *  - /public/hero-video.mp4  → video en loop de la pista/luces
- *  - /public/hero-poster.jpg → foto de respaldo mientras carga el video
+ *  - /public/hero-poster-pista.jpg → foto de respaldo mientras carga el video
  */
 export function Hero() {
   const { x, y } = usePointerParallax();
@@ -76,12 +77,12 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative flex h-[100dvh] min-h-[600px] w-full items-center justify-center overflow-hidden bg-base"
+      className="relative flex min-h-[100dvh] w-full items-center justify-center overflow-hidden bg-base pb-28 pt-28 lg:pb-16"
     >
       {/* Video de fondo */}
       <video
         className="absolute inset-0 h-full w-full object-cover"
-        poster="/hero-poster.jpg"
+        poster="/hero-poster-pista.jpg"
         autoPlay
         muted
         loop
@@ -109,19 +110,19 @@ export function Hero() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative z-10 mx-auto flex max-w-4xl flex-col items-center gap-6 px-6 text-center"
+        className="relative z-10 mx-auto flex max-w-5xl flex-col items-center gap-6 px-6 text-center"
       >
         <motion.span
           variants={item}
           className="fluid-eyebrow font-mono text-[11px] uppercase text-neon-green text-glow-green sm:text-xs"
         >
           <span className="eyebrow-rule" />
-          Todos los sábados · Iquique
+          Sábados desde las 22:30 · Patricio Lynch 1340
         </motion.span>
 
         <motion.h1
           variants={item}
-          className="fluid-h1 font-display font-bold text-ink"
+          className="fluid-h1 lg:text-[4rem] font-display font-bold text-ink"
         >
           La casa de la mejor música de los{" "}
           <span className="text-neon-purple text-glow-purple">80&apos;s</span>,{" "}
@@ -131,9 +132,9 @@ export function Hero() {
 
         <motion.p
           variants={item}
-          className="max-w-lg font-body text-[1rem] text-ink-muted sm:text-lg"
+          className="max-w-lg font-body text-[1rem] text-ink/80 sm:text-lg"
         >
-          Todos los sábados vive una experiencia única en Kactus Pub.
+          La pista donde se saben todas las canciones. DJ en vivo, terraza y más de 25 años de historia en Iquique.
         </motion.p>
 
         <motion.div
@@ -158,6 +159,10 @@ export function Hero() {
           </span>
         </motion.div>
 
+        <motion.div variants={item}>
+          <AvisoCartelera />
+        </motion.div>
+
         <motion.div
           variants={item}
           className="mt-3 flex flex-col gap-4 sm:flex-row"
@@ -165,24 +170,9 @@ export function Hero() {
           <CTAButton href={whatsappHref} variant="gold" external>
             Reservar Mesa
           </CTAButton>
-          <CTAButton href="#arriendo" variant="outline-purple">
-            Cotizar Evento
+          <CTAButton href="/eventos" variant="outline-purple">
+            Arrendar el local
           </CTAButton>
-        </motion.div>
-      </motion.div>
-
-      {/* Indicador de scroll */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4, duration: 0.6 }}
-        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
-      >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <ChevronDown className="text-ink-muted" size={28} />
         </motion.div>
       </motion.div>
     </section>

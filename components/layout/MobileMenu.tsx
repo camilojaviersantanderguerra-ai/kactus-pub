@@ -25,7 +25,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-50 flex flex-col bg-base/98 backdrop-blur-md md:hidden"
+          className="fixed inset-0 z-50 flex flex-col bg-base/98 backdrop-blur-md lg:hidden"
         >
           <div className="flex items-center justify-end px-6 py-5">
             <button

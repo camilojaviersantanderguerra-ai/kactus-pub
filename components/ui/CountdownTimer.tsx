@@ -10,24 +10,6 @@ interface TimeLeft {
   seconds: number;
 }
 
-/** Devuelve la fecha del próximo sábado a las 23:00 (hora de apertura). */
-function getNextSaturday(): Date {
-  const now = new Date();
-  const day = now.getDay(); // 0 = domingo ... 6 = sábado
-  const daysUntilSaturday = (6 - day + 7) % 7;
-
-  const target = new Date(now);
-  target.setDate(now.getDate() + daysUntilSaturday);
-  target.setHours(23, 0, 0, 0);
-
-  // Si ya es sábado pero pasó la hora de apertura, apunta al sábado siguiente
-  if (target.getTime() <= now.getTime()) {
-    target.setDate(target.getDate() + 7);
-  }
-
-  return target;
-}
-
 function getTimeLeft(target: Date): TimeLeft {
   const diff = Math.max(target.getTime() - Date.now(), 0);
   return {
@@ -46,11 +28,11 @@ const units: { key: keyof TimeLeft; label: string }[] = [
 ];
 
 /**
- * Countdown en vivo hacia el próximo sábado. Se calcula en el cliente
+ * Cuenta regresiva hacia la próxima apertura (`target`). Se calcula en el cliente
  * (useEffect) para evitar desajustes de hidratación entre servidor y
  * navegador; en el primer render server-side muestra 00:00:00:00.
  */
-export function CountdownTimer() {
+export function CountdownTimer({ target }: { target: Date }) {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({
     days: 0,
     hours: 0,
@@ -61,7 +43,6 @@ export function CountdownTimer() {
 
   useEffect(() => {
     setMounted(true);
-    const target = getNextSaturday();
     setTimeLeft(getTimeLeft(target));
 
     const interval = setInterval(() => {
@@ -69,7 +50,7 @@ export function CountdownTimer() {
     }, 1000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [target]);
 
   return (
     <div className="flex gap-3 sm:gap-4">

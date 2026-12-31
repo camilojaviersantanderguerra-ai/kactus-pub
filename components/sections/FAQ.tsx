@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { faqItems } from "@/data/faq";
+import { faqItems, type FaqItem } from "@/data/faq";
 import { cn } from "@/lib/utils";
 
 const fadeUp = {
@@ -17,7 +17,7 @@ const fadeUp = {
  * rota 45° al abrir (se convierte visualmente en una X sutil). Los datos
  * vienen de data/faq.ts.
  */
-export function FAQ() {
+export function FAQ({ items = faqItems }: { items?: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
@@ -43,7 +43,7 @@ export function FAQ() {
           variants={fadeUp}
           className="w-full border-t border-hairline"
         >
-          {faqItems.map((item, i) => {
+          {items.map((item, i) => {
             const isOpen = openIndex === i;
             return (
               <div key={item.pregunta} className="border-b border-hairline">

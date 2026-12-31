@@ -14,10 +14,11 @@ export interface EmpresaInfo {
 export const empresa: EmpresaInfo = {
   nombre: "Kactus Pub",
   tagline: "La casa de la mejor música de los 80's, 90's y 2000's",
-  ciudad: "Iquique, Chile",
+  ciudad: "Patricio Lynch 1340, Iquique",
   historia: [
-    "Con más de 25 años de trayectoria en el rubro, Kactus Pub nació para quienes disfrutan los grandes clásicos de los 80's, 90's y 2000's, en un espacio pensado para vivir la música en vivo cada sábado.",
-    "Combinamos un ambiente exclusivo con la cercanía de un lugar donde todos se conocen, y la profesionalidad de un espacio preparado también para eventos privados y corporativos.",
+    "Con más de 25 años de trayectoria en el rubro, Kactus Pub nació para quienes disfrutan los grandes clásicos de los 80's, 90's y 2000's: un salón bailable con DJ en vivo cada sábado.",
+    "Aquí se viene a bailar, a cantar y a encontrarse con gente de la misma generación. Tenemos un salón de 300 m² con pista y escenario, una terraza de 200 m² y certificación acústica.",
+    "Y de domingo a viernes, el mismo espacio se arrienda para cumpleaños, aniversarios y eventos de empresa.",
   ],
   googleRating: {
     valor: 4.4,

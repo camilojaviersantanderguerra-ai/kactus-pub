@@ -60,7 +60,7 @@ export function Galeria() {
           variants={fadeUp}
         >
           <SectionHeading
-            kicker="Momentos reales"
+            kicker="Fotos reales del local"
             title="Galería"
             description="Un vistazo a las noches de sábado y al espacio de Kactus Pub."
             align="center"
@@ -73,7 +73,7 @@ export function Galeria() {
             whileInView="show"
             viewport={{ once: true, amount: 0.05 }}
             variants={gridContainer}
-            className="grid w-full grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-3"
+            className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4"
           >
             {galeriaImages.map((img, i) => (
               <motion.button

@@ -3,6 +3,7 @@ import Script from "next/script";
 import { displayFont, bodyFont, monoFont } from "@/lib/fonts";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { BarraMovil } from "@/components/layout/BarraMovil";
 import { contacto } from "@/data/contacto";
 import { empresa } from "@/data/empresa";
 import { redes } from "@/data/redes";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s | Kactus Pub",
   },
   description:
-    "La fiesta retro permanente de Iquique. Todos los sábados, música de los 80's, 90's y 2000's en Kactus Pub. Salón bailable, reservas por WhatsApp y arriendo para eventos privados y corporativos.",
+    "La fiesta retro permanente de Iquique. Sábados desde las 22:30 en Patricio Lynch 1340: música de los 80's, 90's y 2000's con DJ en vivo, terraza y arriendo para eventos.",
   keywords: [
     "fiesta retro Iquique",
     "música 80 y 90 Iquique",
@@ -23,6 +24,8 @@ export const metadata: Metadata = {
     "salón bailable Iquique",
     "qué hacer el sábado en Iquique",
     "fiesta 80 90 2000 Iquique",
+    "arriendo local eventos Iquique",
+    "cumpleaños en Iquique",
   ],
   openGraph: {
     title: "Fiesta Retro Iquique — Kactus Pub",
@@ -58,8 +61,7 @@ export const metadata: Metadata = {
 
 /**
  * Datos estructurados Schema.org (JSON-LD), tipo NightClub — le confirma a
- * Google qué tipo de negocio es, su horario, sus redes y su calificación
- * real de Google Business Profile (data/empresa.ts), para que aparezca
+ * Google qué tipo de negocio es, su horario, su dirección y sus redes, para que aparezca
  * mejor en resultados de búsqueda (rich snippets, Google Maps, etc.). Se
  * arma dinámicamente desde los archivos de data — nunca hay que editar
  * este archivo a mano para actualizar esto.
@@ -77,6 +79,8 @@ function StructuredData() {
     email: contacto.email,
     address: {
       "@type": "PostalAddress",
+      streetAddress: contacto.streetAddress,
+      addressRegion: "Tarapacá",
       addressLocality: "Iquique",
       addressCountry: "CL",
     },
@@ -85,11 +89,6 @@ function StructuredData() {
       dayOfWeek: contacto.scheduleSchema.dayOfWeek,
       opens: contacto.scheduleSchema.opens,
       closes: contacto.scheduleSchema.closes,
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: empresa.googleRating.valor,
-      reviewCount: empresa.googleRating.reseñas,
     },
     sameAs: redes
       .filter((r) => r.href.startsWith("http"))
@@ -162,6 +161,7 @@ export default function RootLayout({
         <Header />
         <main>{children}</main>
         <Footer />
+        <BarraMovil />
       </body>
     </html>
   );

@@ -2,10 +2,9 @@
 
 import { useRef } from "react";
 import { motion } from "framer-motion";
-import { Quote, Star, ChevronLeft, ChevronRight } from "lucide-react";
+import { Quote, ChevronLeft, ChevronRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { testimonios } from "@/data/testimonios";
-import { cn } from "@/lib/utils";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -38,8 +37,8 @@ export function Testimonios() {
           variants={fadeUp}
         >
           <SectionHeading
-            kicker="Lo que dicen nuestros clientes"
-            title="Testimonios"
+            kicker="Comentarios en Facebook"
+            title="Dicho por ellos"
             align="center"
           />
         </motion.div>
@@ -65,17 +64,9 @@ export function Testimonios() {
                 <p className="font-body text-[1rem] text-ink-muted">{t.texto}</p>
                 <div className="mt-auto flex items-center justify-between pt-2">
                   <span className="font-body text-sm font-semibold text-ink">{t.nombre}</span>
-                  <div className="flex gap-0.5">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star
-                        key={i}
-                        size={14}
-                        className={cn(
-                          i < t.rating ? "fill-gold text-gold" : "fill-transparent text-ink-muted/30"
-                        )}
-                      />
-                    ))}
-                  </div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink-muted">
+                    Facebook
+                  </span>
                 </div>
               </div>
             ))}
