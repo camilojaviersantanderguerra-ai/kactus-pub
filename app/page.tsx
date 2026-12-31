@@ -21,13 +21,13 @@ export default function HomePage() {
       <Hero />
       <div className="divider-gradient" />
       <Cartelera />
-      <Cumpleanos />
+      <Testimonios />
       <PorQueElegir />
-      <Galeria />
+      <Cumpleanos />
       <ArriendoLocal />
+      <Galeria />
       <Eventos />
       <Nosotros />
-      <Testimonios />
       <FiestaRetro />
       <FAQ />
       <Contacto />

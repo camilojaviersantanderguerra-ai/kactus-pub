@@ -4,6 +4,9 @@ import { useRef } from "react";
 import { motion } from "framer-motion";
 import { Quote, ChevronLeft, ChevronRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { CTAButton } from "@/components/ui/CTAButton";
+import { Estrellas } from "@/components/ui/Estrellas";
+import { empresa, escribirResenaHref, verResenasHref } from "@/data/empresa";
 import { testimonios } from "@/data/testimonios";
 
 const fadeUp = {
@@ -37,10 +40,22 @@ export function Testimonios() {
           variants={fadeUp}
         >
           <SectionHeading
-            kicker="Comentarios en Facebook"
+            kicker="Opiniones reales"
             title="Dicho por ellos"
             align="center"
           />
+          <a
+            href={verResenasHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 flex flex-wrap items-center justify-center gap-3 font-body text-ink transition-colors hover:text-gold"
+          >
+            <span className="font-display text-3xl font-bold">
+              {empresa.googleRating.valor.toLocaleString("es-CL")}
+            </span>
+            <Estrellas valor={empresa.googleRating.valor} size={20} />
+            <span className="text-sm text-ink-muted">{empresa.googleRating.reseñas} opiniones en Google</span>
+          </a>
         </motion.div>
 
         <motion.div
@@ -62,10 +77,11 @@ export function Testimonios() {
               >
                 <Quote className="text-neon-purple/60" size={28} strokeWidth={1.5} />
                 <p className="font-body text-[1rem] text-ink-muted">{t.texto}</p>
-                <div className="mt-auto flex items-center justify-between pt-2">
+                <div className="mt-auto flex items-end justify-between gap-4 pt-2">
                   <span className="font-body text-sm font-semibold text-ink">{t.nombre}</span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink-muted">
-                    Facebook
+                  <span className="flex shrink-0 flex-col items-end gap-1.5">
+                    {t.estrellas && <Estrellas valor={t.estrellas} />}
+                    <span className="font-body text-xs text-ink-muted">{t.fuente}</span>
                   </span>
                 </div>
               </div>
@@ -90,6 +106,10 @@ export function Testimonios() {
             </button>
           </div>
         </motion.div>
+
+        <CTAButton href={escribirResenaHref} variant="outline-green" external>
+          Deja tu opinión en Google
+        </CTAButton>
       </div>
     </section>
   );

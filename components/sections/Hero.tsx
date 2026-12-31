@@ -8,12 +8,11 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { Star } from "lucide-react";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { AvisoCartelera } from "@/components/ui/AvisoCartelera";
 import { whatsappHref } from "@/data/contacto";
 import { empresa } from "@/data/empresa";
-import { cn } from "@/lib/utils";
+import { Estrellas } from "@/components/ui/Estrellas";
 
 /**
  * Variants para el stagger de entrada del contenido del hero: kicker → título
@@ -141,21 +140,9 @@ export function Hero() {
           variants={item}
           className="flex items-center gap-2 rounded-full border border-hairline bg-base-soft/60 px-4 py-1.5"
         >
-          <div className="flex items-center gap-0.5">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star
-                key={i}
-                size={13}
-                className={cn(
-                  i < Math.round(empresa.googleRating.valor)
-                    ? "fill-gold text-gold"
-                    : "fill-transparent text-ink-muted/30"
-                )}
-              />
-            ))}
-          </div>
+          <Estrellas valor={empresa.googleRating.valor} />
           <span className="font-mono text-xs text-ink-muted">
-            {empresa.googleRating.valor} · {empresa.googleRating.reseñas} reseñas en Google
+            {empresa.googleRating.valor.toLocaleString("es-CL")} · {empresa.googleRating.reseñas} reseñas en Google
           </span>
         </motion.div>
 

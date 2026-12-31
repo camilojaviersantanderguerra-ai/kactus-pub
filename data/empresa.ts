@@ -4,7 +4,7 @@ export interface EmpresaInfo {
   ciudad: string;
   /** Texto de la sección "Nosotros". Un párrafo por elemento del array. */
   historia: string[];
-  /** Calificación real de Google Business Profile — actualizar a mano cuando cambie */
+  /** Calificación real de Google Business Profile — actualizar a mano cuando cambie (última revisión: 31-12-2026) */
   googleRating: {
     valor: number;
     reseñas: number;
@@ -22,6 +22,12 @@ export const empresa: EmpresaInfo = {
   ],
   googleRating: {
     valor: 4.4,
-    reseñas: 64,
+    reseñas: 70,
   },
 };
+
+const GOOGLE_PLACE_ID = "ChIJfy7tSlYRUpERWIXfDDEvvyg";
+/** Página de Google para leer las opiniones de Kactus */
+export const verResenasHref = `https://search.google.com/local/reviews?placeid=${GOOGLE_PLACE_ID}`;
+/** Página de Google para escribir una opinión de Kactus */
+export const escribirResenaHref = `https://search.google.com/local/writereview?placeid=${GOOGLE_PLACE_ID}`;
